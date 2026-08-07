@@ -1,0 +1,58 @@
+body {
+    background-color: #060913;
+    color: #f3f4f6;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  .glassmorphism {
+    background: rgba(17, 24, 39, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* BORDER GLOW STYLES */
+  .border-glow-card {
+    --edge-proximity: 0;
+    --cursor-angle: 45deg;
+    --edge-sensitivity: 30;
+    --color-sensitivity: 50;
+    --border-radius: 24px;
+    --glow-padding: 35px;
+    --cone-spread: 25;
+    --glow-color: hsl(199deg 89% 48% / 100%);
+  
+    position: relative;
+    border-radius: var(--border-radius);
+    isolation: isolate;
+    display: grid;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--card-bg, #111827);
+    overflow: visible;
+    transition: border-color 0.3s ease;
+  }
+  
+  .border-glow-card:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+  
+  .border-glow-inner {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+  }
