@@ -8,6 +8,11 @@ if (isLoggedIn()) {
 
 $error = $_SESSION['login_error'] ?? null;
 unset($_SESSION['login_error']);
+
+// Foto login: pakai assets/img/foto.jpg kalau sudah diganti sendiri, kalau belum pakai foto default sementara
+$fotoLogin = file_exists(__DIR__ . '/assets/img/foto.jpg')
+    ? 'assets/img/foto.jpg'
+    : 'https://images.unsplash.com/photo-1560305850-d90e0af2ff18?q=80&w=1200&auto=format&fit=crop';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -24,7 +29,7 @@ unset($_SESSION['login_error']);
 
 <div class="w-full h-full min-h-screen flex flex-col lg:flex-row">
     <div class="lg:w-1/2 min-h-[280px] bg-cover bg-center flex flex-col justify-between p-12 text-white relative overflow-hidden"
-         style="background-image: linear-gradient(135deg, rgba(5,46,22,.82), rgba(10,10,10,.92)), url('https://images.unsplash.com/photo-1560305850-d90e0af2ff18?q=80&w=1200&auto=format&fit=crop');">
+         style="background-image: linear-gradient(135deg, rgba(5,46,22,.82), rgba(10,10,10,.92)), url('<?= esc($fotoLogin) ?>');">
         <div class="hero-grid absolute inset-0 opacity-30"></div>
         <div class="login-visual absolute inset-0"></div>
         <div class="flex items-center gap-3 font-bold text-xl relative z-10">
@@ -35,7 +40,7 @@ unset($_SESSION['login_error']);
             <p class="text-sm text-green-100/80 leading-relaxed">Sistem informasi terpadu berbasis MySQL untuk pencatatan gizi, tumbuh kembang balita, dan layanan ibu hamil.</p>
         </div>
         <div class="text-xs text-green-200/60 relative z-10">
-            © <?= date('Y') ?> Posyandu DDDESA TEMU, Simogirang. All rights reserved.
+            © <?= date('Y') ?> Posyandu Desa Temu, Simogirang. All rights reserved.
         </div>
     </div>
 
@@ -79,6 +84,7 @@ unset($_SESSION['login_error']);
                     ← Kembali ke Halaman Utama
                 </a>
             </form>
+            <p class="text-[11px] text-slate-400 text-center">Akun default: <b>admin</b> / <b>admin123</b> (ubah setelah instalasi)</p>
         </div>
     </div>
 </div>

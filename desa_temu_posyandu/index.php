@@ -58,7 +58,7 @@ $countPetugas = $pdo->query("SELECT COUNT(*) FROM petugas")->fetchColumn();
                 Layanan Kesehatan <br><span class="text-orange-300 drop-shadow-md">Ibu & Anak Terpadu</span>
             </h1>
             <p class="text-green-100 text-base leading-relaxed opacity-90">
-                Pantau tumbuh kembang balita, imunisasi, dan riwayat kesehatan ibu hamil secara digital, cepat, akurat, dan terintegrasi di Posyandu DDESA TEMU, Simogirang.
+                Pantau tumbuh kembang balita, imunisasi, dan riwayat kesehatan ibu hamil secara digital, cepat, akurat, dan terintegrasi di Posyandu Desa Temu, Simogirang.
             </p>
             <div class="flex flex-wrap gap-4 pt-2">
                 <a href="login.php" class="btn-anim bg-orange-400 hover:bg-orange-300 text-black font-bold px-7 py-3.5 rounded-xl shadow-xl shadow-orange-400/20 transition-all duration-300 transform hover:scale-105 hover:rotate-1 active:scale-95 flex items-center gap-2">

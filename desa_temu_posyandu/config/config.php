@@ -40,13 +40,13 @@ function env_or($key, $default) {
 // ==== KONFIGURASI DATABASE (otomatis: .env > environment var > default localhost) ====
 define('DB_HOST', env_or('DB_HOST', 'localhost'));
 define('DB_PORT', env_or('DB_PORT', '3306'));
-define('DB_NAME', env_or('DB_NAME', 'esa_temu_posyandu'));
+define('DB_NAME', env_or('DB_NAME', 'desa_temu_posyandu'));
 define('DB_USER', env_or('DB_USER', 'root'));
 define('DB_PASS', env_or('DB_PASS', ''));
 
 // ==== KONFIGURASI APLIKASI ====
-define('APP_NAME', 'DDESA TEMU POSYANDU');
-define('BASE_URL', env_or('APP_URL', 'http://localhost/esa-temu-posyandu'));
+define('APP_NAME', 'DESA TEMU POSYANDU');
+define('BASE_URL', env_or('APP_URL', 'http://localhost/desa-temu-posyandu'));
 
 try {
     $pdo = new PDO(
@@ -67,7 +67,7 @@ try {
             <p>Pastikan MySQL sudah menyala dan database <b>" . DB_NAME . "</b> sudah di-import.</p>
             <p style='font-size:13px;color:#9f1239'>Detail: " . htmlspecialchars($e->getMessage()) . "</p>
             <p style='font-size:13px'>Cek kredensial di file <code>.env</code> (copy dari <code>.env.example</code>),
-               atau import <code>database/esa_temu_posyandu.sql</code> lewat phpMyAdmin terlebih dahulu.</p>
+               atau import <code>database/desa_temu_posyandu.sql</code> lewat phpMyAdmin terlebih dahulu.</p>
         </div>
     ");
 }

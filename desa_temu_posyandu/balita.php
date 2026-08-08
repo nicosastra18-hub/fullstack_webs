@@ -5,11 +5,11 @@ requireLogin();
 
 $search = trim($_GET['q'] ?? '');
 if ($search !== '') {
-    $stmt = $pdo->prepare("SELECT * FROM balita WHERE nama LIKE ? OR nama_ortu LIKE ? ORDER BY id DESC");
+    $stmt = $pdo->prepare("SELECT * FROM balita WHERE nama LIKE ? OR nama_ortu LIKE ? ORDER BY id ASC");
     $like = "%$search%";
     $stmt->execute([$like, $like]);
 } else {
-    $stmt = $pdo->query("SELECT * FROM balita ORDER BY id DESC");
+    $stmt = $pdo->query("SELECT * FROM balita ORDER BY id ASC");
 }
 $dataBalita = $stmt->fetchAll();
 
@@ -22,7 +22,10 @@ include __DIR__ . '/assets/header.php';
 <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
     <div>
         <h3 class="text-xl font-extrabold text-slate-900">Data Balita Terdaftar</h3>
-        <p class="text-xs text-slate-400">Total <?= count($dataBalita) ?> balita ditemukan</p>
+        <p class="text-xs text-slate-400 flex items-center gap-2">
+            Total <?= count($dataBalita) ?> balita ditemukan
+            <span class="inline-flex items-center gap-1 text-green-600 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Auto-refresh aktif</span>
+        </p>
     </div>
     <div class="flex gap-3">
         <form method="GET" class="relative">
@@ -182,6 +185,15 @@ function openEditBalita(data) {
     document.getElementById('editBalitaGizi').value = data.status_gizi;
     openModal('modalEditBalita');
 }
+
+/* Auto-refresh data setiap 20 detik, jeda otomatis kalau ada modal terbuka atau user sedang mengetik */
+setInterval(function () {
+    const adaModalTerbuka = document.querySelector('.modal-overlay.open');
+    const sedangMengetik = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+    if (!adaModalTerbuka && !sedangMengetik) {
+        window.location.reload();
+    }
+}, 20000);
 </script>";
 include __DIR__ . '/assets/footer.php';
 ?>

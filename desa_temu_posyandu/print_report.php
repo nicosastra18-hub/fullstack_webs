@@ -27,7 +27,7 @@ $petugas  = $pdo->query("SELECT * FROM petugas ORDER BY id ASC")->fetchAll();
 <body>
     <button class="print-btn" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
     <h1>Laporan Data Posyandu</h1>
-    <p class="sub">Dicetak pada <?= date('d F Y, H:i') ?> WIB — DDESA TEMU POSYANDU</p>
+    <p class="sub">Dicetak pada <?= date('d F Y, H:i') ?> WIB — DESA TEMU POSYANDU</p>
 
     <h2>Data Balita</h2>
     <table>

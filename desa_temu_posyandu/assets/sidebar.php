@@ -7,11 +7,14 @@ function navActive($file, $current) {
 }
 ?>
 <div class="sidebar w-64 flex flex-col shrink-0 p-3.5">
-    <div class="px-2 pt-1 pb-4 mb-1 font-extrabold text-lg flex items-center gap-2.5 border-b border-white/10">
-        <div class="w-9 h-9 rounded-xl sidebar-logo-box flex items-center justify-center text-white logo-pulse shrink-0">
-            <i class="fa-solid fa-heart-pulse text-sm"></i>
+    <div class="px-2 pt-2 pb-4 mb-1 flex items-center gap-3 border-b border-white/10">
+        <div class="w-10 h-10 rounded-full sidebar-logo-box flex items-center justify-center text-white logo-pulse shrink-0 ring-2 ring-white/20">
+            <span class="font-black text-sm tracking-tight">DT</span>
         </div>
-        <span class="sidebar-brand-text tracking-tight leading-tight">DESA TEMU</span>
+        <div class="leading-tight">
+            <span class="sidebar-brand-text font-extrabold text-base tracking-tight block">Desa Temu</span>
+            <span class="text-[10px] font-semibold text-white/40 uppercase tracking-wider">Posyandu Digital</span>
+        </div>
     </div>
 
     <div class="flex-1 flex flex-col justify-center gap-1">
@@ -33,6 +36,7 @@ function navActive($file, $current) {
         <ul class="space-y-1">
             <li><a href="petugas.php" class="<?= navActive('petugas.php', $current) ?>"><i class="fa-solid fa-user-gear text-sm w-4"></i> Kelola Petugas</a></li>
             <li><a href="ekspor.php" class="<?= navActive('ekspor.php', $current) ?>"><i class="fa-solid fa-file-export text-sm w-4"></i> Ekspor Data</a></li>
+            <li><a href="profil.php" class="<?= navActive('profil.php', $current) ?>"><i class="fa-solid fa-circle-user text-sm w-4"></i> Profil Saya</a></li>
         </ul>
     </div>
 

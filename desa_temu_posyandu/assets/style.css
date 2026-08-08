@@ -1,6 +1,6 @@
 /* =========================================================
    assets/style.css
-   DDESA TEMU POSYANDU — tema hijau-oranye-hitam + animasi
+   ESA TEMU POSYANDU — tema hijau-oranye-hitam + animasi
    ========================================================= */
 
 * { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -42,7 +42,7 @@ body.dark-mode .main-scroll {
 
 /* ---------- Sidebar: selalu gelap (hitam -> hijau gradient), tidak ikut toggle dark mode ---------- */
 .sidebar {
-    background: linear-gradient(165deg, #0e3b28 0%, #146b3f 45%, #0a2818 100%);
+    background: linear-gradient(180deg, #14532d 0%, #0c3320 100%);
     border-right: 1px solid rgba(255,255,255,0.06);
 }
 .sidebar-logo-box {
@@ -243,7 +243,7 @@ body.dark-mode .badge-green  { background: rgba(74,222,128,.15); color: #86efac;
     margin: auto;
 }
 .modal-overlay.open .modal-box { transform: scale(1) translateY(0); opacity: 1; }
-.modal-header-grad { background: linear-gradient(120deg, #0e3b28 0%, #146b3f 100%); }
+.modal-header-grad { background: linear-gradient(120deg, #0c3320 0%, #14532d 100%); }
 
 /* ---------- Hero / login visuals ---------- */
 .hero-blob { animation: floatSlow 6s ease-in-out infinite; }

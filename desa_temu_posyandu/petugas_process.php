@@ -14,14 +14,22 @@ try {
         $nama    = trim($_POST['nama'] ?? '');
         $jabatan = trim($_POST['jabatan'] ?? '');
         $telepon = trim($_POST['telepon'] ?? '');
+        $email   = trim($_POST['email'] ?? '');
+        $dusun   = trim($_POST['dusun'] ?? '');
+        $desa    = trim($_POST['desa'] ?? '') ?: 'Temu';
 
         if ($nama === '' || $jabatan === '' || $telepon === '') {
-            setFlash('error', 'Semua kolom wajib diisi.');
+            setFlash('error', 'Nama, jabatan, dan telepon wajib diisi.');
             redirect('petugas.php');
         }
 
-        $stmt = $pdo->prepare("INSERT INTO petugas (nama, jabatan, telepon) VALUES (?, ?, ?)");
-        $stmt->execute([$nama, $jabatan, $telepon]);
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            setFlash('error', 'Format email tidak valid.');
+            redirect('petugas.php');
+        }
+
+        $stmt = $pdo->prepare("INSERT INTO petugas (nama, jabatan, telepon, email, dusun, desa) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$nama, $jabatan, $telepon, $email ?: null, $dusun ?: null, $desa]);
         setFlash('success', 'Petugas "' . $nama . '" berhasil ditambahkan.');
 
     } elseif ($action === 'edit') {
@@ -29,14 +37,22 @@ try {
         $nama    = trim($_POST['nama'] ?? '');
         $jabatan = trim($_POST['jabatan'] ?? '');
         $telepon = trim($_POST['telepon'] ?? '');
+        $email   = trim($_POST['email'] ?? '');
+        $dusun   = trim($_POST['dusun'] ?? '');
+        $desa    = trim($_POST['desa'] ?? '') ?: 'Temu';
 
         if ($id <= 0 || $nama === '' || $jabatan === '' || $telepon === '') {
             setFlash('error', 'Data tidak valid.');
             redirect('petugas.php');
         }
 
-        $stmt = $pdo->prepare("UPDATE petugas SET nama = ?, jabatan = ?, telepon = ? WHERE id = ?");
-        $stmt->execute([$nama, $jabatan, $telepon, $id]);
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            setFlash('error', 'Format email tidak valid.');
+            redirect('petugas.php');
+        }
+
+        $stmt = $pdo->prepare("UPDATE petugas SET nama = ?, jabatan = ?, telepon = ?, email = ?, dusun = ?, desa = ? WHERE id = ?");
+        $stmt->execute([$nama, $jabatan, $telepon, $email ?: null, $dusun ?: null, $desa, $id]);
         setFlash('success', 'Data petugas "' . $nama . '" berhasil diperbarui.');
 
     } elseif ($action === 'delete') {

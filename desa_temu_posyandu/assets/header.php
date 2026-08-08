@@ -59,13 +59,13 @@ $userInitial = strtoupper(substr($userNama, 0, 1));
                     <i class="fa-solid fa-moon text-sm"></i>
                 </button>
 
-                <div class="hidden sm:flex items-center gap-2.5 pl-3 border-l border-slate-200">
+                <a href="profil.php" class="hidden sm:flex items-center gap-2.5 pl-3 border-l border-slate-200 hover:opacity-80 transition">
                     <div class="avatar-chip w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm"><?= esc($userInitial) ?></div>
                     <div class="leading-tight">
                         <div class="text-xs font-bold text-slate-800"><?= esc($userNama) ?></div>
                         <div class="text-[10px] text-slate-400"><?= esc($_SESSION['user_role'] ?? 'Kader') ?></div>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 

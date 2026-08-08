@@ -1,6 +1,6 @@
 -- =========================================================
 -- Database: esa_temu_posyandu
--- Sistem Informasi Posyandu - DDESA TEMU
+-- Sistem Informasi Posyandu - ESA TEMU
 -- Import file ini lewat phpMyAdmin atau:
 --   mysql -u root -p < esa_temu_posyandu.sql
 -- =========================================================
